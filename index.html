@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Ryan Becker — System Administrator at Los Alamos County. Microsoft 365, Entra ID & Microsoft Purview. Learning automation — PowerShell and beyond." />
+    <link rel="icon" href="data:," />
+    <title>Ryan Becker — error404loop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --navy: #012559;          /* sampled from the logo artwork */
+        --navy-deep: #011a3d;
+        --navy-panel: #062c5e;
+        --navy-line: #1b4176;
+        --orange: #fd5517;         /* sampled from the logo artwork */
+        --orange-soft: #ff7a3d;
+        --ink: #eef3fb;
+        --ink-dim: #a9bcd9;
+        --ink-faint: #7d94b8;
+        --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        color: var(--ink);
+        background: linear-gradient(180deg, var(--navy) 0, var(--navy) 420px, var(--navy-deep) 100%);
+        background-color: var(--navy-deep);
+        min-height: 100vh;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        text-align: center;
+        padding: 56px 0 8px;
+      }
+
+      .hero .logo {
+        width: min(240px, 62vw);
+        height: auto;
+        display: block;
+        margin: 0 auto;
+      }
+
+      .hero h1 {
+        margin: 26px 0 0;
+        font-size: clamp(2.4rem, 7vw, 3.4rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+      }
+
+      .hero .role {
+        margin: 12px 0 0;
+        font-family: var(--mono);
+        font-size: clamp(0.95rem, 3.4vw, 1.1rem);
+        font-weight: 500;
+        color: var(--orange-soft);
+        letter-spacing: 0.01em;
+      }
+
+      .hero .tagline {
+        margin: 18px auto 0;
+        max-width: 560px;
+        font-size: 1.06rem;
+        line-height: 1.6;
+        color: var(--ink-dim);
+      }
+
+      .hero .brandline {
+        margin: 26px 0 0;
+        font-family: var(--mono);
+        font-size: 0.82rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+      }
+      .hero .brandline b { color: var(--orange); font-weight: 600; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 44px 0 0; }
+
+      .sec-head {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        margin: 0 0 20px;
+      }
+      .sec-head .prompt {
+        font-family: var(--mono);
+        color: var(--orange);
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
+      .sec-head h2 {
+        margin: 0;
+        font-size: 1.35rem;
+        font-weight: 650;
+        letter-spacing: -0.01em;
+      }
+      .sec-head .rule {
+        flex: 1;
+        height: 1px;
+        background: var(--navy-line);
+        transform: translateY(-4px);
+      }
+
+      /* ---------- What I work on ---------- */
+      .work-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .work-item {
+        background: var(--navy-panel);
+        border: 1px solid var(--navy-line);
+        border-radius: 12px;
+        padding: 20px 20px 18px;
+      }
+      .work-item .idx {
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--orange);
+        letter-spacing: 0.08em;
+      }
+      .work-item h3 {
+        margin: 8px 0 6px;
+        font-size: 1.02rem;
+        font-weight: 650;
+        line-height: 1.3;
+      }
+      .work-item p {
+        margin: 0;
+        font-size: 0.92rem;
+        line-height: 1.55;
+        color: var(--ink-dim);
+      }
+      .work-item.wide { grid-column: 1 / -1; }
+
+      /* ---------- Projects ---------- */
+      .project {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        background: var(--navy-panel);
+        border: 1px solid var(--navy-line);
+        border-radius: 12px;
+        padding: 22px;
+        text-decoration: none;
+        color: var(--ink);
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .project:hover, .project:focus-visible {
+        border-color: var(--orange);
+        background: #073064;
+        outline: none;
+      }
+      .project .glyph {
+        flex: none;
+        width: 52px;
+        height: 52px;
+        border-radius: 10px;
+        background: var(--navy-deep);
+        border: 1px solid var(--navy-line);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--mono);
+        font-weight: 600;
+        font-size: 1.05rem;
+        color: var(--orange);
+      }
+      .project .body { flex: 1; min-width: 0; }
+      .project h3 { margin: 0 0 4px; font-size: 1.08rem; font-weight: 650; }
+      .project p { margin: 0; font-size: 0.93rem; line-height: 1.55; color: var(--ink-dim); }
+      .project .arrow {
+        flex: none;
+        font-family: var(--mono);
+        color: var(--orange);
+        font-size: 1.25rem;
+      }
+
+      .profile-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 16px;
+        min-height: 44px;
+        padding: 8px 4px;
+        font-family: var(--mono);
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--ink);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+      }
+      .profile-link svg { flex: none; fill: var(--orange); }
+      .profile-link:hover, .profile-link:focus-visible {
+        color: var(--orange-soft);
+        outline: none;
+      }
+      .profile-link .u { border-bottom: 1px solid var(--navy-line); padding-bottom: 2px; }
+      .profile-link:hover .u, .profile-link:focus-visible .u { border-bottom-color: var(--orange); }
+
+      /* ---------- Currently ---------- */
+      .terminal {
+        background: #02122b;
+        border: 1px solid var(--navy-line);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .terminal .bar {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 11px 14px;
+        background: var(--navy-panel);
+        border-bottom: 1px solid var(--navy-line);
+      }
+      .terminal .dot { width: 11px; height: 11px; border-radius: 50%; background: #274a7d; }
+      .terminal .dot.o { background: var(--orange); }
+      .terminal .bar .title {
+        margin-left: 8px;
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        color: var(--ink-faint);
+        letter-spacing: 0.04em;
+      }
+      .terminal .screen {
+        padding: 20px 22px 22px;
+        font-family: var(--mono);
+        font-size: 0.95rem;
+        line-height: 1.75;
+      }
+      .terminal .screen .cmd { color: var(--ink-faint); }
+      .terminal .screen .cmd b { color: var(--orange); font-weight: 600; }
+      .terminal .screen p { margin: 6px 0 0; color: var(--ink); }
+      .terminal .screen .file { color: var(--orange-soft); }
+      .cursor {
+        display: inline-block;
+        width: 9px;
+        height: 1.05em;
+        margin-left: 3px;
+        vertical-align: text-bottom;
+        background: var(--orange);
+        animation: blink 1.1s steps(1) infinite;
+      }
+      @keyframes blink { 50% { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) {
+        .cursor { animation: none; }
+        html { scroll-behavior: auto; }
+      }
+
+      /* ---------- Footer ---------- */
+      footer {
+        margin-top: 56px;
+        border-top: 1px solid var(--navy-line);
+        padding: 22px 0 30px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        align-items: baseline;
+        justify-content: space-between;
+        font-family: var(--mono);
+        font-size: 0.85rem;
+        color: var(--ink-faint);
+      }
+      footer .brand { color: var(--ink-dim); }
+      footer .brand b { color: var(--orange); font-weight: 600; }
+
+      /* ---------- Small screens ---------- */
+      @media (max-width: 600px) {
+        .hero { padding-top: 40px; }
+        .work-grid { grid-template-columns: 1fr; }
+        .project { padding: 18px; gap: 14px; }
+        .project .glyph { width: 46px; height: 46px; }
+        section { padding-top: 36px; }
+        footer { justify-content: center; text-align: center; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="hero">
+        <img class="logo" src="logo.png" alt="error404loop logo — an orange infinity loop with circuit traces around the number 404" width="512" height="512" />
+        <h1>Ryan Becker</h1>
+        <p class="role">System Administrator — Los Alamos County</p>
+        <p class="tagline">Microsoft 365, Entra ID &amp; Microsoft Purview. Learning automation — PowerShell and beyond. Learning in public.</p>
+        <p class="brandline">error<b>404</b>loop</p>
+      </header>
+
+      <main>
+        <section aria-labelledby="work-h">
+          <div class="sec-head">
+            <span class="prompt" aria-hidden="true">&gt;_</span>
+            <h2 id="work-h">What I work on</h2>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <div class="work-grid">
+            <article class="work-item">
+              <span class="idx">01</span>
+              <h3>Microsoft 365 Government (GCC)</h3>
+              <p>Day-to-day administration of a GCC tenant in the M365 admin center — users, licensing, Exchange, Teams, and SharePoint.</p>
+            </article>
+            <article class="work-item">
+              <span class="idx">02</span>
+              <h3>Microsoft Purview implementation</h3>
+              <p>Rolling out sensitivity labels, DLP policies, and auditing so county data is classified and protected by default.</p>
+            </article>
+            <article class="work-item">
+              <span class="idx">03</span>
+              <h3>AD cleanup &amp; identity hygiene</h3>
+              <p>Cleaning up Active Directory and Entra ID — stale accounts, service account audits, and MFA coverage.</p>
+            </article>
+            <article class="work-item">
+              <span class="idx">04</span>
+              <h3>VoIP phone system project</h3>
+              <p>Part of the team moving the county to a new VoIP phone system, alongside Windows server maintenance and the Keeper password manager rollout.</p>
+            </article>
+            <article class="work-item wide">
+              <span class="idx">05</span>
+              <h3>Microsoft Teams administration</h3>
+              <p>Administering Microsoft Teams — plus automations that deliver alerts and reports into Teams channels.</p>
+            </article>
+          </div>
+        </section>
+
+        <section aria-labelledby="projects-h">
+          <div class="sec-head">
+            <span class="prompt" aria-hidden="true">&gt;_</span>
+            <h2 id="projects-h">Projects</h2>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+
+          <a class="project" href="https://github.com/error-404-loop/powershell-toolbox">
+            <span class="glyph" aria-hidden="true">&gt;_</span>
+            <span class="body">
+              <h3>PowerShell Toolbox</h3>
+              <p>A growing set of read-only administration and reporting scripts for Active Directory, Microsoft 365, and endpoints — license reports, MFA status, inactive users, disk space, and more.</p>
+            </span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </a>
+
+          <a class="profile-link" href="https://github.com/error-404-loop">
+            <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            <span class="u">github.com/error-404-loop</span>
+          </a>
+        </section>
+
+        <section aria-labelledby="currently-h">
+          <div class="sec-head">
+            <span class="prompt" aria-hidden="true">&gt;_</span>
+            <h2 id="currently-h">Currently</h2>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <div class="terminal">
+            <div class="bar" aria-hidden="true">
+              <span class="dot o"></span><span class="dot"></span><span class="dot"></span>
+              <span class="title">Windows PowerShell — status</span>
+            </div>
+            <div class="screen">
+              <div class="cmd"><b>PS C:\&gt;</b> .\Get-CurrentFocus.ps1</div>
+              <p>Implementing Microsoft Purview. Learning Git &amp; GitHub properly. And versioning the scripts I used to keep as <span class="file">script_final_v2_REAL.ps1</span>.<span class="cursor" aria-hidden="true"></span></p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span class="brand">error<b>404</b>loop — Ryan Becker</span>
+        <span>New Mexico</span>
+      </footer>
+
+    </div>
+  </body>
+</html>
