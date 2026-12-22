@@ -1,0 +1,34 @@
+name: Site uptime check
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check https://error404loop.com
+        id: check
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" https://error404loop.com)
+          echo "HTTP status: $code"
+          if [ "$code" = "200" ]; then
+            echo "up=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "up=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Open issue if down
+        if: steps.check.outputs.up == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          existing=$(gh issue list --repo ${{ github.repository }} --label uptime --state open --limit 1 --json number --jq 'length')
+          if [ "$existing" = "0" ]; then
+            gh issue create --repo ${{ github.repository }} --title "error404loop.com appears to be down" --label uptime --body "The scheduled uptime check did not get an HTTP 200 from https://error404loop.com. Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
