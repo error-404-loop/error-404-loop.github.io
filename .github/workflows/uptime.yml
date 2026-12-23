@@ -1,4 +1,4 @@
-name: Site uptime check
+name: Uptime check
 
 on:
   schedule:
@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check https://error404loop.com
-        id: check
+        id: site
         run: |
           code=$(curl -s -o /dev/null -w "%{http_code}" https://error404loop.com)
           echo "HTTP status: $code"
@@ -23,12 +23,31 @@ jobs:
           else
             echo "up=false" >> "$GITHUB_OUTPUT"
           fi
-      - name: Open issue if down
-        if: steps.check.outputs.up == 'false'
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Check https://api.error404loop.com/health
+        id: api
         run: |
-          existing=$(gh issue list --repo ${{ github.repository }} --label uptime --state open --limit 1 --json number --jq 'length')
+          body=$(curl -s https://api.error404loop.com/health)
+          echo "Health response: $body"
+          if echo "$body" | grep -q '"status":"up"'; then
+            echo "up=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "up=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Open issue if site is down
+        if: steps.site.outputs.up == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          existing=$(gh issue list --repo ${{ github.repository }} --label uptime --state open --limit 50 --json title --jq '[.[] | select(.title == "error404loop.com appears to be down")] | length')
           if [ "$existing" = "0" ]; then
             gh issue create --repo ${{ github.repository }} --title "error404loop.com appears to be down" --label uptime --body "The scheduled uptime check did not get an HTTP 200 from https://error404loop.com. Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+      - name: Open issue if API is down
+        if: steps.api.outputs.up == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          existing=$(gh issue list --repo ${{ github.repository }} --label uptime --state open --limit 50 --json title --jq '[.[] | select(.title == "api.error404loop.com appears to be down")] | length')
+          if [ "$existing" = "0" ]; then
+            gh issue create --repo ${{ github.repository }} --title "api.error404loop.com appears to be down" --label uptime --body "The scheduled uptime check did not get a healthy response from https://api.error404loop.com/health (expected {\"status\":\"up\"}). Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           fi
