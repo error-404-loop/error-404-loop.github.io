@@ -153,6 +153,7 @@
         color: var(--ink-dim);
       }
       .work-item.wide { grid-column: 1 / -1; }
+      .work-item a { color: var(--orange-soft); }
 
       /* ---------- Projects ---------- */
       .project {
@@ -300,7 +301,7 @@
     <div class="wrap">
 
       <header class="hero">
-        <img class="logo" src="logo.png" alt="error404loop logo — an orange infinity loop with circuit traces around the number 404" width="512" height="512" />
+        <img class="logo" src="assets/logo.png" alt="error404loop logo — an orange infinity loop with circuit traces around the number 404" width="512" height="512" />
         <h1>Ryan Becker</h1>
         <p class="role">System Administrator — Los Alamos County</p>
         <p class="tagline">Microsoft 365, Microsoft Teams &amp; Telephony, and Microsoft Purview. Learning automation — PowerShell and beyond. Learning in public.</p>
@@ -360,6 +361,36 @@
           </a>
         </section>
 
+        <section aria-labelledby="live-h">
+          <div class="sec-head">
+            <span class="prompt" aria-hidden="true">&gt;_</span>
+            <h2 id="live-h">Live from my API</h2>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <div class="work-grid">
+            <article class="work-item">
+              <span class="idx">API</span>
+              <h3>Denver Broncos</h3>
+              <p id="live-broncos-record">Loading live data&hellip;</p>
+              <p id="live-broncos-last"></p>
+              <p id="live-broncos-next"></p>
+            </article>
+            <article class="work-item">
+              <span class="idx">API</span>
+              <h3>White Rock weather</h3>
+              <p id="live-weather-now">Loading live data&hellip;</p>
+              <p id="live-weather-today"></p>
+            </article>
+            <article class="work-item wide">
+              <span class="idx">API</span>
+              <h3>PowerShell Toolbox, live</h3>
+              <p id="live-scripts-count">Loading live data&hellip;</p>
+              <p id="live-scripts-names"></p>
+              <p>Served by <a href="https://api.error404loop.com">api.error404loop.com</a> &mdash; a small Cloudflare Worker API I built and run. Some endpoints are key-protected.</p>
+            </article>
+          </div>
+        </section>
+
         <section aria-labelledby="currently-h">
           <div class="sec-head">
             <span class="prompt" aria-hidden="true">&gt;_</span>
@@ -385,5 +416,54 @@
       </footer>
 
     </div>
+
+    <script>
+      // Live widgets, fed by Ryan's own API at api.error404loop.com.
+      // Broncos and weather are open endpoints. /scripts is
+      // key-protected; the site key below only works when the request
+      // comes from error404loop.com itself (the Worker checks the
+      // Origin header), so it is safe to publish here.
+      (function () {
+        var API = "https://api.error404loop.com";
+        var SITE_KEY = "site-d06eb88aaa01c5f2d6436a36fa8ff23d";
+        function setText(id, text) {
+          var el = document.getElementById(id);
+          if (el) el.textContent = text;
+        }
+        function fmtDay(iso) {
+          var d = new Date(iso);
+          return isNaN(d) ? "" : d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+        }
+        function fmtTime(iso) {
+          var d = new Date(iso);
+          return isNaN(d) ? "" : d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+        }
+
+        fetch(API + "/broncos")
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            setText("live-broncos-record", d.team + " \u2014 " + d.record + (d.standingSummary ? " \u00b7 " + d.standingSummary : ""));
+            if (d.lastGame) setText("live-broncos-last", "Last: " + d.lastGame.score + " vs " + d.lastGame.opponent + " (" + d.lastGame.result + ")");
+            if (d.nextGame) setText("live-broncos-next", "Next: vs " + d.nextGame.opponent + " \u2014 " + fmtDay(d.nextGame.date) + ", " + fmtTime(d.nextGame.date) + (d.nextGame.network ? " \u00b7 " + d.nextGame.network : ""));
+          })
+          .catch(function () { setText("live-broncos-record", "Live data unavailable right now."); });
+
+        fetch(API + "/weather")
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            setText("live-weather-now", d.location + ": " + d.current.tempF + "\u00b0F, " + d.current.condition + " (feels like " + d.current.feelsLikeF + "\u00b0F)");
+            if (d.today) setText("live-weather-today", "Today: high " + d.today.highF + "\u00b0F \u00b7 low " + d.today.lowF + "\u00b0F \u00b7 " + d.today.precipChancePct + "% chance of precip");
+          })
+          .catch(function () { setText("live-weather-now", "Live data unavailable right now."); });
+
+        fetch(API + "/scripts", { headers: { "x-api-key": SITE_KEY } })
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            setText("live-scripts-count", d.count + " scripts, pulled live from GitHub");
+            setText("live-scripts-names", d.scripts.slice(0, 4).map(function (s) { return s.name.replace(/\.ps1$/, ""); }).join(" \u00b7 ") + " \u2026");
+          })
+          .catch(function () { setText("live-scripts-count", "Live data unavailable right now."); });
+      })();
+    </script>
   </body>
 </html>
