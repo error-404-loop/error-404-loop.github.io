@@ -526,7 +526,20 @@
           .then(function (r) { return r.json(); })
           .then(function (d) {
             setText("live-broncos-record", d.team + " \u2014 " + d.record + (d.standingSummary ? " \u00b7 " + d.standingSummary : ""));
-            if (d.lastGame) setText("live-broncos-last", "Last: " + d.lastGame.score + " vs " + d.lastGame.opponent + " (" + d.lastGame.result + ")");
+            if (d.lastGame) {
+              var parts = (d.lastGame.score || "").split(", ");
+              var denPts = null, oppPts = null;
+              parts.forEach(function (p) { var m = p.trim().match(/^(\S+)\s+(\d+)$/); if (m) { if (m[1] === "DEN") denPts = m[2]; else oppPts = m[2]; } });
+              var lastTxt;
+              if (denPts !== null && oppPts !== null) {
+                lastTxt = d.lastGame.result === "W" ? "Last: Beat " + d.lastGame.opponent + " " + denPts + "\u2013" + oppPts
+                  : d.lastGame.result === "L" ? "Last: Lost to " + d.lastGame.opponent + " " + denPts + "\u2013" + oppPts
+                  : "Last: Tied " + d.lastGame.opponent + " " + denPts + "\u2013" + oppPts;
+              } else {
+                lastTxt = "Last: " + d.lastGame.score + " (" + d.lastGame.result + ")";
+              }
+              setText("live-broncos-last", lastTxt);
+            }
             if (d.nextGame) setText("live-broncos-next", "Next: vs " + d.nextGame.opponent + " \u2014 " + fmtDay(d.nextGame.date) + ", " + fmtTime(d.nextGame.date) + (d.nextGame.network ? " \u00b7 " + d.nextGame.network : ""));
           })
           .catch(function () { setText("live-broncos-record", "Live data unavailable right now."); });
