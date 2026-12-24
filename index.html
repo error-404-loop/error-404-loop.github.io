@@ -5,22 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="description" content="Ryan Becker — Systems Administrator at Los Alamos County. Microsoft 365, Microsoft Teams & Telephony, and Microsoft Purview. Learning automation — PowerShell and beyond." />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="logo.png" />
     <title>Ryan Becker — error404loop</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
       :root {
-        --navy: #012559;          /* sampled from the logo artwork */
-        --navy-deep: #011a3d;
-        --navy-panel: #062c5e;
-        --navy-line: #1b4176;
-        --orange: #fd5517;         /* sampled from the logo artwork */
-        --orange-soft: #ff7a3d;
-        --ink: #eef3fb;
-        --ink-dim: #a9bcd9;
-        --ink-faint: #7d94b8;
+        --bg: #0a0a0b;            /* rebrand black */
+        --bg-deep: #060607;
+        --panel: #131315;
+        --panel-hover: #17171a;
+        --line: #26262a;
+        --orange: #ff5a00;        /* laser orange */
+        --orange-soft: #ff8a50;
+        --ink: #f5f5f4;
+        --ink-dim: #b8b5b0;
+        --ink-faint: #8a8782;
         --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       }
@@ -32,8 +33,8 @@
         margin: 0;
         font-family: var(--sans);
         color: var(--ink);
-        background: linear-gradient(180deg, var(--navy) 0, var(--navy) 420px, var(--navy-deep) 100%);
-        background-color: var(--navy-deep);
+        background: linear-gradient(180deg, var(--bg) 0, var(--bg) 420px, var(--bg-deep) 100%);
+        background-color: var(--bg-deep);
         min-height: 100vh;
         padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
         -webkit-font-smoothing: antialiased;
@@ -45,21 +46,50 @@
         padding: 0 24px;
       }
 
+      /* ---------- Status line ---------- */
+      .statusline {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-top: 26px;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        color: var(--ink-faint);
+      }
+      .statusline .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--orange);
+        box-shadow: 0 0 8px var(--orange);
+        flex: none;
+      }
+      .statusline .where { margin-left: auto; }
+
       /* ---------- Hero ---------- */
       .hero {
         text-align: center;
-        padding: 56px 0 8px;
+        padding: 10px 0 8px;
+      }
+
+      .hero .trace {
+        width: 100%;
+        max-width: 600px;
+        height: auto;
+        display: block;
+        margin: 6px auto 0;
       }
 
       .hero .logo {
-        width: min(240px, 62vw);
+        width: min(190px, 50vw);
         height: auto;
         display: block;
-        margin: 0 auto;
+        margin: 10px auto 0;
       }
 
       .hero h1 {
-        margin: 26px 0 0;
+        margin: 24px 0 0;
         font-size: clamp(2.4rem, 7vw, 3.4rem);
         font-weight: 700;
         letter-spacing: -0.02em;
@@ -84,14 +114,23 @@
       }
 
       .hero .brandline {
-        margin: 26px 0 0;
+        margin: 28px 0 0;
         font-family: var(--mono);
-        font-size: 0.82rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--ink-faint);
+        font-size: clamp(1.25rem, 4.6vw, 1.6rem);
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: var(--ink);
       }
-      .hero .brandline b { color: var(--orange); font-weight: 600; }
+      .hero .brandline b { color: var(--orange); font-weight: 700; }
+      .hero .brandline .cursor {
+        display: inline-block;
+        width: 0.55em;
+        height: 1.02em;
+        margin-left: 4px;
+        vertical-align: text-bottom;
+        background: var(--orange);
+        animation: blink 1.1s steps(1) infinite;
+      }
 
       /* ---------- Sections ---------- */
       section { padding: 44px 0 0; }
@@ -117,7 +156,7 @@
       .sec-head .rule {
         flex: 1;
         height: 1px;
-        background: var(--navy-line);
+        background: var(--line);
         transform: translateY(-4px);
       }
 
@@ -128,8 +167,8 @@
         gap: 14px;
       }
       .work-item {
-        background: var(--navy-panel);
-        border: 1px solid var(--navy-line);
+        background: var(--panel);
+        border: 1px solid var(--line);
         border-radius: 12px;
         padding: 20px 20px 18px;
       }
@@ -160,8 +199,8 @@
         display: flex;
         align-items: center;
         gap: 18px;
-        background: var(--navy-panel);
-        border: 1px solid var(--navy-line);
+        background: var(--panel);
+        border: 1px solid var(--line);
         border-radius: 12px;
         padding: 22px;
         text-decoration: none;
@@ -170,7 +209,7 @@
       }
       .project:hover, .project:focus-visible {
         border-color: var(--orange);
-        background: #073064;
+        background: var(--panel-hover);
         outline: none;
       }
       .project .glyph {
@@ -178,8 +217,8 @@
         width: 52px;
         height: 52px;
         border-radius: 10px;
-        background: var(--navy-deep);
-        border: 1px solid var(--navy-line);
+        background: var(--bg-deep);
+        border: 1px solid var(--line);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -197,7 +236,6 @@
         color: var(--orange);
         font-size: 1.25rem;
       }
-      .project + .project { margin-top: 14px; }
 
       .profile-link {
         display: inline-flex;
@@ -218,13 +256,13 @@
         color: var(--orange-soft);
         outline: none;
       }
-      .profile-link .u { border-bottom: 1px solid var(--navy-line); padding-bottom: 2px; }
+      .profile-link .u { border-bottom: 1px solid var(--line); padding-bottom: 2px; }
       .profile-link:hover .u, .profile-link:focus-visible .u { border-bottom-color: var(--orange); }
 
       /* ---------- Currently ---------- */
       .terminal {
-        background: #02122b;
-        border: 1px solid var(--navy-line);
+        background: #050506;
+        border: 1px solid var(--line);
         border-radius: 12px;
         overflow: hidden;
       }
@@ -233,10 +271,10 @@
         align-items: center;
         gap: 7px;
         padding: 11px 14px;
-        background: var(--navy-panel);
-        border-bottom: 1px solid var(--navy-line);
+        background: var(--panel);
+        border-bottom: 1px solid var(--line);
       }
-      .terminal .dot { width: 11px; height: 11px; border-radius: 50%; background: #274a7d; }
+      .terminal .dot { width: 11px; height: 11px; border-radius: 50%; background: #2e2e33; }
       .terminal .dot.o { background: var(--orange); }
       .terminal .bar .title {
         margin-left: 8px;
@@ -267,13 +305,14 @@
       @keyframes blink { 50% { opacity: 0; } }
       @media (prefers-reduced-motion: reduce) {
         .cursor { animation: none; }
+        .hero .brandline .cursor { animation: none; }
         html { scroll-behavior: auto; }
       }
 
       /* ---------- Footer ---------- */
       footer {
         margin-top: 56px;
-        border-top: 1px solid var(--navy-line);
+        border-top: 1px solid var(--line);
         padding: 22px 0 30px;
         display: flex;
         flex-wrap: wrap;
@@ -289,7 +328,7 @@
 
       /* ---------- Small screens ---------- */
       @media (max-width: 600px) {
-        .hero { padding-top: 40px; }
+        .hero { padding-top: 6px; }
         .work-grid { grid-template-columns: 1fr; }
         .project { padding: 18px; gap: 14px; }
         .project .glyph { width: 46px; height: 46px; }
@@ -301,12 +340,28 @@
   <body>
     <div class="wrap">
 
+      <div class="statusline" aria-hidden="true">
+        <span class="dot"></span><span>SYSTEM STATUS: UP</span>
+        <span class="where">WHITE ROCK, NM</span>
+      </div>
+
       <header class="hero">
-        <img class="logo" src="logo.png" alt="error404loop logo — an orange infinity loop with circuit traces around the number 404" width="512" height="512" />
+        <svg class="trace" viewBox="0 0 300 90" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="#ff5a00" stroke-width="2" stroke-linejoin="miter">
+            <path d="M8 64 H66 L84 46 H148 L162 60 H202 L216 48 H290"/>
+            <path d="M202 60 V72"/>
+          </g>
+          <circle cx="120" cy="46" r="3.2" fill="#0a0a0b" stroke="#ff5a00" stroke-width="1.8"/>
+          <circle cx="202" cy="72" r="2.4" fill="#ff5a00"/>
+          <circle cx="252" cy="48" r="2.2" fill="#ff5a00"/>
+          <circle cx="290" cy="48" r="3.4" fill="#ff5a00"/>
+          <circle cx="8" cy="64" r="2.6" fill="#ff5a00"/>
+        </svg>
+        <img class="logo" src="logo.png" alt="error404loop logo — a white infinity loop with orange circuit traces around the number 404" width="768" height="768" />
         <h1>Ryan Becker</h1>
         <p class="role">Systems Administrator — Los Alamos County</p>
         <p class="tagline">Microsoft 365, Microsoft Teams &amp; Telephony, and Microsoft Purview. Learning automation — PowerShell and beyond. Learning in public.</p>
-        <p class="brandline">error<b>404</b>loop</p>
+        <p class="brandline">error<b>404</b>loop<span class="cursor" aria-hidden="true"></span></p>
       </header>
 
       <main>
@@ -325,17 +380,17 @@
             <article class="work-item">
               <span class="idx">02</span>
               <h3>Microsoft Purview implementation</h3>
-              <p>Rolling out sensitivity labels, DLP policies, and auditing so county data is classified and protected by default.</p>
+              <p>Designing the sensitivity label taxonomy and rollout plan for Purview — and set to lead the labeling rollout as it kicks off.</p>
             </article>
             <article class="work-item">
               <span class="idx">03</span>
-              <h3>Automation &amp; Power Platform</h3>
-              <p>Learning PowerShell, Power Automate, and Power Apps to turn repetitive admin tasks into reusable tools and workflows.</p>
+              <h3>AD cleanup &amp; identity hygiene</h3>
+              <p>Helping with Active Directory cleanup and account maintenance — stale accounts, service account audits, and MFA coverage.</p>
             </article>
             <article class="work-item">
               <span class="idx">04</span>
               <h3>Microsoft Teams &amp; Telephony</h3>
-              <p>Part of the team moving the county to Teams telephony / VoIP, and administering Microsoft Teams day to day — plus automations that deliver alerts and reports into Teams channels, alongside Windows server maintenance and the Keeper password manager rollout.</p>
+              <p>Project lead on the county's move to Microsoft Teams Phone — plus day-to-day Teams administration, automations that deliver alerts and reports into Teams channels, Windows server maintenance, and the Keeper password manager rollout.</p>
             </article>
           </div>
         </section>
@@ -352,33 +407,6 @@
             <span class="body">
               <h3>PowerShell Toolbox</h3>
               <p>A growing set of read-only administration and reporting scripts for Active Directory, Microsoft 365, and endpoints — license reports, MFA status, inactive users, disk space, and more.</p>
-            </span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </a>
-
-          <a class="project" href="https://error404loop.com/teams-phone-builder/">
-            <span class="glyph" aria-hidden="true">&gt;_</span>
-            <span class="body">
-              <h3>Teams Phone Builder</h3>
-              <p>Browser-only bulk PowerShell command generator for Microsoft Teams Phone rollouts.</p>
-            </span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </a>
-
-          <a class="project" href="https://error404loop.com/email-auth-checker/">
-            <span class="glyph" aria-hidden="true">&gt;_</span>
-            <span class="body">
-              <h3>Email Auth Checker</h3>
-              <p>Browser-only SPF (10-lookup counter), DMARC, MX, and DKIM inspector powered by Cloudflare DNS-over-HTTPS.</p>
-            </span>
-            <span class="arrow" aria-hidden="true">&rarr;</span>
-          </a>
-
-          <a class="project" href="https://error404loop.com/cisa-kev-feed/">
-            <span class="glyph" aria-hidden="true">&gt;_</span>
-            <span class="body">
-              <h3>CISA KEV Feed</h3>
-              <p>Searchable CISA Known Exploited Vulnerabilities viewer with Microsoft/Windows and ransomware filters, refreshed every 6 hours via GitHub Actions.</p>
             </span>
             <span class="arrow" aria-hidden="true">&rarr;</span>
           </a>
